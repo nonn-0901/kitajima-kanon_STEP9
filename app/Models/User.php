@@ -47,4 +47,19 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    //各モデルとのリレーションを設定
+    public function products()
+    {
+        return $this->hasMany(Products::class);
+    }
+    
+    public function company()
+    {
+        return $this->belongsTo(Companies::class);
+    }
 }
+
+
+
+

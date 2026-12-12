@@ -15,7 +15,7 @@
     <!--ヘッダー部-->
     <header>
         <h1>Cytech EC</h1>
-        <a href= "{{ route('home') }}">Home</a>
+        <a href= "{{ route('products') }}">Home</a>
         <a href= "{{ route('mypage') }}">マイページ</a>
         <div>ログインユーザー： {{ auth()->user()->name }}</div>
         <div>
@@ -43,7 +43,7 @@
         <a class="btn btn-primary" href="{{ route('home') }}">
             お問い合わせ
         </a>
-        <a href= "{{ route('home') }}">Home</a>
+        <a href= "{{ route('products') }}">Home</a>
         <a href= "{{ route('mypage') }}">マイページ</a>
         <div>©︎ 2024 company, Inc</div>
     </footer>
