@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Products extends Model
 {
+    protected $table = 'products';
+    
     protected $fillable = 
     [
         'user_id',
@@ -25,5 +27,15 @@ class Products extends Model
     public function company()
     {
         return $this->belongsTo(Companies::class);
+    }
+
+    public function likes()
+    {
+        return $this->hasMany(Likes::class,'product_id');
+    }
+    
+    public function sales()
+    {
+        return $this->hasMany(Sales::class,'product_id');
     }
 }

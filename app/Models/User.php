@@ -51,12 +51,22 @@ class User extends Authenticatable
     //各モデルとのリレーションを設定
     public function products()
     {
-        return $this->hasMany(Products::class);
+        return $this->hasMany(Products::class,'user_id');
     }
     
     public function company()
     {
         return $this->belongsTo(Companies::class);
+    }
+
+    public function likes()
+    {
+        return $this->hasMany(Likes::class);
+    }
+    
+    public function sales()
+    {
+        return $this->hasMany(Sales::class);
     }
 }
 

@@ -33,6 +33,14 @@ Route::get('/products', [App\Http\Controllers\ProductController::class, 'product
 //出品商品一覧の表示
 Route::get('/myproducts', [App\Http\Controllers\MyproductController::class, 'myproducts'])->name('myproducts');
 
-// 12/11 Modelできたんじゃないかな？！？！　次やるときは一旦ピノに確認してプッシュしようかな、一旦ね、
-//　で、model大丈夫だったら、一旦全部テーブル作っちゃうか、また違うページ作りながら進めていくか相談！
-// わかんなくなる前にやっちゃいたい気持ちもあるけど、ViewとかControllerも忘れそうだから順番順番追いかけてくのがいいかなぁ、要相談！！
+
+//商品詳細ページの表示
+
+//お気に入りに追加
+
+//お気に入りから削除
+
+
+//商品購入ページの表示
+
+// 12/12　likesとsalesテーブル作ってモデルの作成までしてある！次やるときはモデルの中身の整理から！
