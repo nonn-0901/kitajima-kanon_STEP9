@@ -18,6 +18,6 @@ class MypageController extends Controller implements HasMiddleware
     //マイページ表示
     public function mypage()
     {
-        return view('mypage');
+        return view('mypage.index');
     }
 }

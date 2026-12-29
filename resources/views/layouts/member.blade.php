@@ -9,7 +9,10 @@
         rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
         crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ asset('css/common.css') }}">
+    @yield('styles')
 </head>
+
 
 <body>
     <!--ヘッダー部-->
@@ -34,6 +37,12 @@
         <!-- 各画面の中身　-->
         <div class="col-8">
             @yield('content')
+            
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+            <script src="{{ asset('js/common.js') }}"></script>
+
+            @yield('scripts')
         </div>
     </div>
 

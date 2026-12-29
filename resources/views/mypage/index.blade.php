@@ -10,7 +10,6 @@
         <a class="btn btn-primary" href="{{ route('edit.account') }}">
             アカウント編集
         </a>
-        </div>
         <div>ユーザー名： {{ auth()->user()->name }} </div>
         <div>Eメール： {{ auth()->user()->email }} </div>
         <div>名前： {{ auth()->user()->name_kanji }} </div>

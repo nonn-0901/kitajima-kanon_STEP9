@@ -25,7 +25,7 @@
                 <label for="name_kana">カナ</label>
                 <input id="name_kana" type="text" name="name_kana" value="{{ old('name_kana', $user->name_kana) }}">
             </div>
-            <a href="{{ route('mypage') }}">戻る</a>
+            <a class="btn" href="{{ route('mypage') }}">戻る</a>
             <button type="submit" class="btn btn-primary">更新</button>
         </form>
     </div>

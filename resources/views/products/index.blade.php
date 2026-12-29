@@ -26,6 +26,7 @@
                     <th>商品説明</th>
                     <th>画像</th>
                     <th>料金(¥)</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -42,6 +43,9 @@
                     @endif
                 </td>
                 <td>{{ $product->price }}</td>
+                <td>
+                    <a class="btn btn-primary background-color:green" href="{{ route('products.show', $product->id) }}">詳細</a>
+                </td>
             </tr>
             @empty
             <tr>

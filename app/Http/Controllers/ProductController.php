@@ -3,8 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Products;
+use App\Models\Sales;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -60,4 +64,65 @@ class ProductController extends Controller implements HasMiddleware
         $products = $query->get();
         return view('products.index',compact('products'));
     }
+
+    //商品詳細ページの表示
+    public function show($id)
+    {
+        $product = Products::with('company')->findOrFail($id);
+        return view('products.show', compact('product'));
+    }
+
+    //購入画面の表示
+    public function buy(Request $request, $id)
+    {
+        $product = Products::with('company')->findOrFail($id);
+        return view('products.buy', compact('product'));
+    }
+
+    //購入処理
+    public function purchase(Request $request, $id)
+    {
+        //入力値をバリデーション
+        $validated = $request->validate([
+            'quantity' => 'required|integer|min:1',
+        ]);
+
+        //ログイン中のユーザーのidを取得
+        $user_id = Auth::id();
+
+        //購入個数の取得
+        $quantity = $validated['quantity'];
+
+        //DBトランザクション
+        DB::transaction(function () use ($id, $quantity, $user_id){
+            //最新の在庫数の取得・確認
+            $product = Products::where('id', $id)
+                ->lockForUpdate()
+                ->firstOrFail();
+            
+            if ($product->stock < $quantity) {
+                throw ValidationException::withMessages([
+                    'quantity' => '在庫数が不足しています。',
+                ]);
+            }
+
+            //購入に関する情報をまとめてsalesテーブルへ渡す
+            Sales::create([
+                'user_id' => $user_id,
+                'product_id' => $product->id,
+                'quantity' => $quantity,
+            ]);
+
+            //productsテーブルのstockカラムの更新
+            $product->decrement('stock', $quantity);
+        });
+
+        //商品一覧画面にリダイレクト
+        return redirect()->route('products');
+
+    }
+
+
 }
+
+
