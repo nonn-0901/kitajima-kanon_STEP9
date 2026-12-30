@@ -2,8 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Products;
+use App\Models\Sales;
+
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+
+use Illuminate\Support\Facades\Auth;
 
 class MypageController extends Controller implements HasMiddleware
 {
@@ -18,6 +23,14 @@ class MypageController extends Controller implements HasMiddleware
     //マイページ表示
     public function mypage()
     {
-        return view('mypage.index');
+        $products = Products::where('user_id', '=', auth()->id())->get();
+
+        $sales = Sales::with('product')
+                        ->where('user_id', '=', auth()->id())
+                        ->orderBy('created_at', 'asc')
+                        ->get();
+
+        return view('mypage.index', compact('products', 'sales'));
     }
+
 }
